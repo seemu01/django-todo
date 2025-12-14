@@ -1,0 +1,170 @@
+{% load static %}
+{% load crispy_forms_tags %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Sign in — My ToDo</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Optional: Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    /* page background */
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #F9DFDF 0%, #F9DFDF 50%, #fef6fb 100%);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* centered card */
+    .auth-card {
+      width: 100%;
+      max-width: 920px;
+      border-radius: 35px;
+      box-shadow: 0 10px 30px rgba(52, 86, 165, 0.08);
+      overflow: hidden;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(10px);
+      display: block;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* left panel (marketing image or color) */
+    .auth-card .left {
+      padding: 36px;
+      background:
+        linear-gradient(180deg, rgba(99,102,241,0.08), rgba(167,139,250,0.04));
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+    }
+
+    .auth-card .left h3 { margin-bottom:0.25rem; font-weight:700; color:#222; }
+    .auth-card .left p { color:#4b5563; font-size:0.95rem; margin:0; }
+
+    /* right panel (form) */
+    .auth-card .right {
+      padding: 32px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+
+    .brand {
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:12px;
+    }
+    .brand img { height:40px; width:40px; border-radius:8px; object-fit:cover; }
+    .brand .title { font-weight:700; font-size:1.15rem; }
+
+    /* small helpers */
+    .social-btn { width:100%; }
+    .or-sep { text-align:center; color:#9ca3af; margin:10px 0; font-size:0.85rem; }
+
+    @media (max-width: 768px) {
+      .auth-card { grid-template-columns: 1fr; }
+      .auth-card .left { padding:24px; }
+      .auth-card .right { padding:24px; }
+    }
+    .d-flex>.form-check{
+      background-color: #F5E7C6;
+      /* margin: 0; */
+      border-radius: 8px;
+      border: 200px 20px 20px 20px blanchedalmond inset;
+      /* display: flex; */
+      align-items: end;
+    }
+    .d-flex>.form-check>.form-check-label>.form-check-input{
+      align-items: left;
+      justify-content: left;
+      /* justify-content: top; */
+    
+    }
+    .d-flex>.form-check>.form-check-label{
+      align-items: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-card">
+    <!-- left column: marketing / illustration -->
+    <div class="left">
+      <!-- optional logo -->
+      <div class="brand">
+        <img src="{% static 'images/logo.png' %}" alt="Logo" onerror="this.style.display='none'">
+        <div>
+          <div class="title">MyToDo</div>
+          <div class="text-muted" style="font-size:0.9rem">Fast, focused task manager</div>
+        </div>
+      </div>
+
+      <!-- short pitch -->
+      <h3>Welcome back</h3>
+      <p>Sign in to manage your tasks, stay focused😎.</p>
+
+      <!-- small visual or illustration (optional) -->
+      <img src="{% static 'images/login-illus.svg' %}" alt="" style="max-width:220px; opacity:0.95;" onerror="this.style.display='none'">
+    </div>
+
+    <!-- right column: login form -->
+    <div class="right">
+      <h4 class="mb-3">Sign  In</h4>
+
+      {% if form.errors %}
+        <div class="alert alert-danger">
+          Please correct the errors below.
+        </div>
+      {% endif %}
+
+      <!-- render form with crispy for clean bootstrap classes -->
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form|crispy }}
+
+        <!-- a remember me + show password row -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="form-check">
+            <!-- If your form has a remember field use it, otherwise this is just UI -->
+            <input class="form-check-input" type="checkbox" id="remember" name="remember">
+            <label class="form-check-label small" for="remember"><strong>Remember me😁</strong></label>
+          </div>
+          <div>
+            <a href="{% url 'password_reset' %}" class="small">Forgot password?</a>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mb-2">
+          <i class="bi bi-box-arrow-in-right me-1"></i> Log in
+        </button>
+
+        <!-- <div class="or-sep">or continue with</div>
+
+        
+        <div class="d-grid gap-2 mb-3">
+          <a class="btn btn-outline-dark social-btn" href="#"><i class="bi bi-google me-2"></i> Continue with Google</a>
+          <a class="btn btn-outline-dark social-btn" href="#"><i class="bi bi-github me-2"></i> Continue with GitHub</a>
+        </div> -->
+
+       <p class="text-center small text-muted mb-0">
+  Don't have an account? Contact admin.
+</p>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- optional: bootstrap JS for some components -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+ 
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Your Todos{% endblock %}
+{% block content %}
+  <h2>Your Todos</h2>
+
+  <form method="get">
+    <input type="text" name="q" placeholder="search" value="{{ q|default:'' }}">
+    <button type="submit">Search</button>
+  </form>
+
+  <a href="{% url 'tasks:create' %}">Create new Todo</a>
+  <ul>
+    {% for todo in page_obj.object_list %}
+      <li>
+        <a href="{% url 'tasks:detail' todo.pk %}">{{ todo.title }}</a>
+        - {% if todo.completed %}Done{% else %}Pending{% endif %}
+        - Priority: {{ todo.priority }}
+      </li>
+    {% empty %}
+      <li>No todos yet. Create one!</li>
+    {% endfor %}
+  </ul>
+
+  <div>
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}{% if q %}&q={{ q }}{% endif %}">Previous</a>
+    {% endif %}
+    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}{% if q %}&q={{ q }}{% endif %}">Next</a>
+    {% endif %}
+  </div>
+{% endblock %}

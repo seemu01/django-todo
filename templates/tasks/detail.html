@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ todo.title }}{% endblock %}
+{% block content %}
+  <h2>{{ todo.title }}</h2>
+  <p>{{ todo.description|linebreaks }}</p>
+  <p>Status: {% if todo.completed %}Done{% else %}Pending{% endif %}</p>
+  <p>Priority: {{ todo.priority }}</p>
+  <p>Due: {{ todo.due_date }}</p>
+  <p>Tags:
+    {% for tag in todo.tags.all %}
+      {{ tag.name }}{% if not forloop.last %}, {% endif %}
+    {% empty %}
+      No tags
+    {% endfor %}
+  </p>
+  <a href="{% url 'tasks:edit' todo.pk %}">Edit</a>
+  <form action="{% url 'tasks:delete' todo.pk %}" method="post" style="display:inline">
+    {% csrf_token %}
+    <button type="submit">Delete</button>
+  </form>
+  <br><a href="{% url 'tasks:index' %}">Back</a>
+{% endblock %}

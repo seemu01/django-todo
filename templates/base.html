@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Todo Project{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .navbar>.container>.navbar-brand{
+            background-color: rgba(127, 255, 212, 0.473);
+            border-radius: 20%;
+            border-style: solid;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+<!-- 🔵 NAVBAR -->
+<nav class="main navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-4" href="/welcome/">welcome</a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="/">Home</a>
+                </li>
+
+                {% if user.is_authenticated %}
+                <li class="nav-item">
+                    <a class="nav-link" href="/create/"><pre> Add Task</pre></a>
+                </li>
+                <form method="post" action="{% url 'logout' %}" class="d-inline">
+    {% csrf_token %}
+    <button type="submit"
+            class="nav-link btn btn-link text-warning fw-bold p-0 border-0">
+        Logout
+    </button>
+</form>
+
+                {% else %}
+                <li class="nav-item">
+                    <a class="nav-link text-white fw-bold" href="{% url 'login' %}">Login</a>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+<!-- 🔵 HERO BANNER -->
+<section class="hero-banner shadow-sm">
+    <div class="container d-flex align-items-center justify-content-between py-4">
+
+        <!-- Left Image -->
+        <img src="{% static 'images/shiv.jpg' %}" class="banner-img">
+
+        <!-- Title -->
+        <h1 class="banner-title m-0 text-center flex-grow-1">
+            Manage Your Day Smartly
+        </h1>
+
+        <!-- Right Image -->
+        <img src="{% static 'images/kr3.jpg' %}" class="banner-img">
+    </div>
+
+    <p class="hero-subtitle text-center mt-2">
+       • Plan • Track • Achieve ✈️
+    </p>
+</section>
+
+
+<!-- 🔵 INTRO TEXT -->
+<section class="intro-section py-4">
+    <div class="container text-center">
+        <p class="lead fw-semibold">
+            Hello! Let’s explore your plans.  
+            Add your tasks, stay disciplined, and level up your life.
+        </p>
+
+        {% if not user.is_authenticated %}
+        <a href="{% url 'login' %}" class="btn btn-primary btn-lg mt-2">Login to Get Started</a>
+        {% endif %}
+    </div>
+</section>
+
+<hr>
+
+<!-- 🔵 PAGE CONTENT -->
+<main class="container py-4">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<!-- 🔵 FOOTER -->
+<footer class="text-center py-3 mt-4 bg-white shadow-sm">
+    <p class="m-0">© 2025 Todo Project — Built by seemu</p>
+</footer>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
